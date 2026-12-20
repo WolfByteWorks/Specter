@@ -81,6 +81,9 @@ The code and the keep-alive tone file are under the MIT License (see [LICENSE](L
 
 ## Changelog
 
+### 01.04.20 (build 25)
+- Housekeeping, same behavior: right-click and the menu's Pause/Start share one action, and the build script says plainly when it couldn't sign the update feed.
+
 ### 01.04.18 (build 24)
 - Tidier code, same behavior. Starting, resuming or changing the interval right after a tone can no longer end that tone's "playing" status early. If the tone file can't be opened, the log now says why.
 
