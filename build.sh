@@ -4,8 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION="01.04.18"
-BUILD="24"
+VERSION="01.04.20"
+BUILD="25"
 # Oldest macOS Specter runs on (also .macOS(.v13) in Package.swift). The About card reads it from Info.plist.
 MIN_MACOS="13.0"
 # GitHub repo whose Releases host the zip and appcast.xml.
