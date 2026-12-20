@@ -3,22 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Specter: keep Bluetooth speakers and headphones awake on your Mac</title>
+<title>Specter™ for Mac: Bluetooth audio, kept awake</title>
 <meta name="description" content="Specter is a free menu bar app for Mac that plays a tone you can't hear every few minutes, so Bluetooth speakers and headphones stay connected and never cut off the start of a sound.">
 <link rel="canonical" href="https://specter.wolfbyte.works/">
-<meta property="og:title" content="Specter for Mac">
-<meta property="og:description" content="Keeps Bluetooth speakers and headphones awake with a tone you can't hear.">
+<meta property="og:title" content="Specter™ for Mac">
+<meta property="og:description" content="Bluetooth audio, kept awake. A free menu bar app that keeps speakers and headphones from falling asleep.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://specter.wolfbyte.works/">
 <meta property="og:image" content="https://specter.wolfbyte.works/images/app-icon.png">
-<meta name="theme-color" content="#0B1214">
+<meta name="theme-color" content="#04090B">
 <link rel="icon" href="favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=zodiak@300,400&display=swap" rel="stylesheet">
+<link rel="preload" href="site/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Specter","operatingSystem":"macOS 13 or later (Apple silicon)","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://specter.wolfbyte.works/","author":{"@type":"Organization","name":"WolfByte.Works","url":"https://wolfbyte.works/"}}
@@ -27,147 +22,147 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top wrap">
-  <a class="wordmark" href="#top" aria-label="Specter, back to top"><img src="site/assets/icon-256.png" width="28" height="28" alt="">Specter</a>
-  <nav aria-label="Main">
-    <a href="#how">How it works</a>
-    <a href="#faq">Questions</a>
-    <a href="https://github.com/WolfByteWorks/Specter">Source</a>
-  </nav>
+<header class="top" id="top-bar">
+  <div class="page top-in">
+    <a class="brand" href="#top"><img src="site/assets/icon-128.png" alt="" width="40" height="40"><span>Specter<sup class="tm">™</sup></span></a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-solid btn-sm" href="https://github.com/WolfByteWorks/Specter/releases/latest" data-download>Download</a>
+  </div>
 </header>
 
 <main id="main">
-  <section class="hero wrap" id="top">
-    <h1 class="sentence">
-      <span class="w">Keep</span>
-      <span class="strip"><img src="site/assets/tweeter.jpg" width="1600" height="1496" alt=""></span>
-      <span class="vh">your speaker</span>
-      <span class="w">awake</span>
-    </h1>
-    <a class="btn" href="https://github.com/WolfByteWorks/Specter/releases/latest" data-download>Download for Mac</a>
-    <p class="hero-note">A free Mac menu bar app that plays a tone you can't hear, so your Bluetooth speakers stay on.</p>
-  </section>
-
-  <section class="try wrap" aria-labelledby="try-label">
-    <label id="try-label" class="vh" for="every">How often should Specter play its tone?</label>
-    <div class="try-line" data-ui>
-      <input id="every" class="try-input" type="text" value="every 5 minutes" autocomplete="off" spellcheck="false" inputmode="text"><span class="caret" aria-hidden="true"></span>
-    </div>
-    <div class="answer" data-ui aria-live="polite">
-      <p class="answer-note" id="answer-note">Specter plays every 1, 5, 10 or 15 minutes. You pick in its menu.</p>
-      <dl>
-        <div><dt>Tones an hour</dt><dd id="a-count">12</dd></div>
-        <div><dt>Sound an hour</dt><dd id="a-sound">12 seconds of a 25 Hz hum at -50 dB</dd></div>
-        <div><dt>Speaker hears “playing”</dt><dd id="a-play">36 seconds an hour, 3 at a time</dd></div>
-      </dl>
-    </div>
-    <div class="examples">
-      <button type="button" data-fill="every minute">every minute</button>
-      <button type="button" data-fill="every 10 minutes">every 10 minutes</button>
-      <button type="button" data-fill="every 15 minutes">every 15 minutes</button>
-    </div>
-  </section>
-
-  <section class="how wrap" id="how" aria-labelledby="how-h">
-    <h2 id="how-h" data-rise>Five minutes, one tone</h2>
-    <ol class="bar" data-ui>
-      <li class="seg seg-tone" style="--g:1" data-rise>
-        <span class="dur">One second</span>
-        <span class="clause">First, a 25 Hz tone plays, too low and quiet for you to hear.</span>
-      </li>
-      <li class="seg seg-play" style="--g:2" data-rise>
-        <span class="dur">Two more</span>
-        <span class="clause">Then the speaker is told “playing”, which resets its sleep timer.</span>
-      </li>
-      <li class="seg seg-rest" style="--g:296" data-rise>
-        <span class="dur">Four minutes, 56 seconds</span>
-        <span class="clause">After that Specter hands Now Playing back and waits for the next turn.</span>
-      </li>
-    </ol>
-  </section>
-
-  <section class="feats" aria-labelledby="feats-h">
-    <div class="feats-head wrap">
-      <h2 id="feats-h" data-rise>Lives in your menu bar</h2>
-    </div>
-    <div class="rows wrap">
-      <article class="row" data-rise>
-        <div class="row-text">
-          <h3>One click for the menu</h3>
-          <p>Click the icon to see what Specter is doing, change how often it plays, or pause it. Right-click pauses or resumes straight away. No Dock icon, no window in your way.</p>
-        </div>
-        <figure class="row-pic pic-a"><img src="images/menu.png" width="495" height="433" alt="Specter's menu: Running every 1 minute, Pause, the four intervals, Menu Bar Icon with GhostDragon, Ember and Snow, About, Check for Updates and Quit" loading="lazy"></figure>
-      </article>
-      <article class="row" data-rise>
-        <div class="row-text">
-          <h3>You hear nothing</h3>
-          <p>The tone is 25 Hz at -50 dB: a real signal, so soundbars that ignore digital silence still count it, but far below what ears pick up. It uses next to no power.</p>
-        </div>
-        <figure class="row-pic pic-b drift"><img src="site/assets/anechoic.jpg" width="1400" height="933" alt="Headphones on a test stand inside an anechoic chamber, a room built for silence" loading="lazy"></figure>
-      </article>
-      <article class="row" data-rise>
-        <div class="row-text">
-          <h3>Three icon styles</h3>
-          <p>GhostDragon in full color, Ember in black and orange, or Snow to match the rest of your menu bar. It turns grey while paused, and VoiceOver reads it as running or paused.</p>
-        </div>
-        <figure class="row-pic pic-c icons" data-ui>
-          <img src="images/menubar-running.png" width="112" height="120" alt="GhostDragon icon" loading="lazy">
-          <img src="images/menubar-black.png" width="112" height="112" alt="Ember icon" loading="lazy">
-          <img src="images/menubar-white.png" width="112" height="112" alt="Snow icon" loading="lazy">
-          <img src="images/menubar-paused.png" width="112" height="120" alt="Icon while paused" loading="lazy">
-        </figure>
-      </article>
-      <article class="row" data-rise>
-        <div class="row-text">
-          <h3>Signed and notarized</h3>
-          <p>Signed with an Apple Developer ID and notarized by Apple, so macOS opens it without a warning. It checks for updates once a day and installs them when it quits.</p>
-        </div>
-        <figure class="row-pic pic-d"><img src="images/about.png" width="800" height="511" alt="The About Specter window with its version, requirements and publisher" loading="lazy"></figure>
-      </article>
-      <article class="row" data-rise>
-        <div class="row-text">
-          <h3>Stays on your Mac</h3>
-          <p>No account, no tracking. The only network call is the update check. Each play is written to the Mac's own system log, where you can watch it if you like.</p>
-        </div>
-        <figure class="row-pic pic-e"><img src="site/assets/listener.jpg" width="1000" height="667" alt="A man listening on over-ear headphones" loading="lazy"></figure>
-      </article>
-    </div>
-  </section>
-
-  <section class="faq wrap" id="faq" aria-labelledby="faq-h">
-    <div class="qa qa-head"><h2 id="faq-h">Questions</h2></div>
-    <div class="qa" data-rise><h3>Why do speakers fall asleep?</h3><p>Many Bluetooth speakers and headphones power down after a few minutes of quiet. Then they clip the first second of the next sound, or drop the connection. Some soundbars go to standby ten minutes after the Mac says “paused”.</p></div>
-    <div class="qa" data-rise><h3>Will I hear the tone?</h3><p>No. It is a one-second 25 Hz tone at -50 dB, too low and quiet for people to hear. While it plays, Specter shows briefly as the Now Playing app, then hands it back.</p></div>
-    <div class="qa" data-rise><h3>Which Macs does it run on?</h3><p>Macs with Apple silicon (M1 or newer) on macOS 13 Ventura or later.</p></div>
-    <div class="qa" data-rise><h3>Why not just play silence?</h3><p>Some soundbars treat pure digital silence as nothing at all and sleep anyway. A real tone, even one you can't hear, keeps them counting.</p></div>
-    <div class="qa" data-rise><h3>Can it start when I log in?</h3><p>Yes. Choose Start at Login in its menu. It also shows in System Settings under General, Login Items.</p></div>
-    <div class="qa" data-rise><h3>What does it cost?</h3><p>Nothing. Specter is free and open source under the MIT licence, and the code is on GitHub.</p></div>
-  </section>
-
-  <section class="close" aria-labelledby="close-h">
-    <div class="wrap close-in">
-      <h2 id="close-h" data-rise>Hear every note</h2>
-      <div class="close-row">
-        <p>Free for Macs with Apple silicon on macOS 13 or later. <span data-version></span></p>
-        <a class="btn" href="https://github.com/WolfByteWorks/Specter/releases/latest" data-download>Download Specter</a>
+  <section class="hero page" id="top">
+    <div class="hero-copy">
+      <p class="status"><span class="lamp" aria-hidden="true"></span>Running · every 1 min</p>
+      <h1>Bluetooth audio, <span class="aqua">kept awake.</span></h1>
+      <p class="lede">Bluetooth speakers and headphones fall asleep after a few quiet minutes, then clip the start of your next sound. Specter sits in your menu bar and plays a tone too low and quiet to hear, so they stay connected and ready.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="https://github.com/WolfByteWorks/Specter/releases/latest" data-download>Download for Mac</a>
+        <a class="btn btn-line" href="https://github.com/WolfByteWorks/Specter">View the source</a>
       </div>
+      <p class="meta">Free · macOS 13+ · Apple silicon · <span data-version>Signed and notarized</span></p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="ring">
+        <span class="ring-dash"></span>
+        <span class="ring-pulse"></span>
+        <span class="ring-pulse p2"></span>
+        <img class="ring-icon" src="site/assets/specter-icon-640.png" alt="" width="640" height="640">
+      </div>
+    </div>
+  </section>
+
+  <section class="page band" id="features" aria-labelledby="feat-h">
+    <p class="eyebrow">What it does</p>
+    <h2 id="feat-h">Small app. One job. Done well.</h2>
+    <div class="cards">
+      <article class="card">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/></svg></span>
+        <h3>A tone you can't hear</h3>
+        <p>A one-second 25 Hz tone at -50 dB. It is a real signal, so even soundbars that ignore digital silence count it.</p>
+      </article>
+      <article class="card">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <h3>Beats the pause timer</h3>
+        <p>Some soundbars shut off ten minutes after "paused". With each tone Specter tells the speaker "playing" for a few seconds, then hands Now Playing back.</p>
+      </article>
+      <article class="card">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+        <h3>Every 1, 5, 10 or 15 minutes</h3>
+        <p>Pick how often it plays from the menu. Your choice is remembered, and Start at Login brings it back every time.</p>
+      </article>
+      <article class="card">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="4" width="2.5" height="16" rx="1"/><rect x="13" y="4" width="2.5" height="16" rx="1"/></svg></span>
+        <h3>Right-click to pause</h3>
+        <p>Click the icon for the menu. Right-click pauses or resumes instantly. No Dock icon, no windows in your way.</p>
+      </article>
+      <article class="card">
+        <span class="ico ico-imgs" aria-hidden="true"><img src="images/menubar-running.png" alt="" width="112" height="120"><img src="images/menubar-black.png" alt="" width="112" height="112"><img src="images/menubar-white.png" alt="" width="112" height="112"></span>
+        <h3>Three icon styles</h3>
+        <p>GhostDragon in full color, Ember in black and orange, or Snow to match your menu bar. It greys out while paused.</p>
+      </article>
+      <article class="card">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>Signed, private, self-updating</h3>
+        <p>Apple notarized, so it opens without a warning. Collects nothing about you. Checks for updates once a day and installs them when it quits.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="page band" id="how" aria-labelledby="how-h">
+    <div class="how">
+      <div class="how-copy">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-h">One quiet beat, then it waits.</h2>
+        <p class="lede">Pick an interval to see exactly what your speaker gets in an hour.</p>
+        <div class="tabs" role="group" aria-label="Interval">
+          <button type="button" data-min="1" aria-pressed="true">1 min</button>
+          <button type="button" data-min="5" aria-pressed="false">5 min</button>
+          <button type="button" data-min="10" aria-pressed="false">10 min</button>
+          <button type="button" data-min="15" aria-pressed="false">15 min</button>
+        </div>
+      </div>
+      <div class="panel readout" aria-live="polite">
+        <div class="panel-head"><span>Specter · every <b id="r-every">1 minute</b></span><span class="live"><span class="lamp" aria-hidden="true"></span>Live</span></div>
+        <div class="stats">
+          <div><span class="num" id="r-count">60</span><span class="lbl">Tones an hour</span></div>
+          <div><span class="num" id="r-sound">60 s</span><span class="lbl">Sound an hour</span></div>
+          <div><span class="num" id="r-play">180 s</span><span class="lbl">"Playing" an hour</span></div>
+        </div>
+        <div class="cycle" aria-hidden="true">
+          <span class="c-tone"></span><span class="c-play"></span><span class="c-rest"></span>
+        </div>
+        <ol class="cycle-key">
+          <li><span class="k k-tone"></span>1 s tone, too low and quiet to hear</li>
+          <li><span class="k k-play"></span>2 s more of "playing" to reset the sleep timer</li>
+          <li><span class="k k-rest"></span>Quiet until the next turn</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="page band shots" aria-labelledby="shots-h">
+    <p class="eyebrow">In the app</p>
+    <h2 id="shots-h">Lives in your menu bar.</h2>
+    <div class="shot-row">
+      <figure class="panel shot"><img src="images/menu.png" alt="Specter's menu: Running every 1 minute, Pause, the four intervals, Menu Bar Icon with GhostDragon, Ember and Snow, About, Check for Updates and Quit" width="495" height="433" loading="lazy"><figcaption>The whole app is one menu.</figcaption></figure>
+      <figure class="panel shot"><img src="images/about.png" alt="The About Specter window: bluetooth audio, kept awake, with version, requirements and publisher" width="800" height="511" loading="lazy"><figcaption>About Specter, designed and built by WolfByte.Works.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="page band" id="faq" aria-labelledby="faq-h">
+    <p class="eyebrow">FAQ</p>
+    <h2 id="faq-h">Questions</h2>
+    <div class="faq">
+      <details open><summary>Will I hear the tone?</summary><p>No. It is a one-second 25 Hz tone at -50 dB, too low and quiet for people to hear. While it plays, Specter shows briefly as the Now Playing app, then hands it back.</p></details>
+      <details><summary>Why not just play silence?</summary><p>Some soundbars treat pure digital silence as nothing at all and go to standby anyway. A real tone, even one you can't hear, keeps them on.</p></details>
+      <details><summary>Which Macs does it run on?</summary><p>Macs with Apple silicon (M1 or newer) on macOS 13 Ventura or later.</p></details>
+      <details><summary>Does it work with headphones too?</summary><p>Yes. It plays to whatever Bluetooth output your Mac is using: speakers, soundbars or headphones.</p></details>
+      <details><summary>Does it use much power?</summary><p>Next to none. It wakes for a second every few minutes and sleeps the rest of the time.</p></details>
+      <details><summary>What does it cost?</summary><p>Nothing. Specter is free and open source under the MIT licence.</p></details>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="cta panel">
+      <img src="site/assets/icon-128.png" alt="" width="72" height="72">
+      <h2>Keep your speakers ready.</h2>
+      <p class="lede">Free for Macs with Apple silicon. Installs in seconds, starts at login if you want.</p>
+      <div class="actions"><a class="btn btn-solid" href="https://github.com/WolfByteWorks/Specter/releases/latest" data-download>Download Specter</a></div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <div class="foot-top">
-      <p><img src="site/assets/icon-256.png" width="20" height="20" alt="">Specter™ is designed and built by WolfByte.Works.</p>
-      <p>Free and open source, MIT licence.</p>
-      <a class="totop" href="#top">Back to top</a>
-    </div>
-    <a class="foot-big" href="https://wolfbyte.works/">wolfbyte.works</a>
-    <div class="foot-meta">
-      <p class="foot-links"><a href="https://github.com/WolfByteWorks/Specter">Source</a> <a href="https://github.com/WolfByteWorks/Specter/releases">Releases</a> <a href="https://github.com/WolfByteWorks/Specter/issues">Report a problem</a></p>
-      <p class="credits">Pictures: <a href="https://commons.wikimedia.org/w/index.php?curid=1427268">“Loudspeaker-driver-tweeter-closeup”</a> by Adamantios, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=48764103">“Headphones in anechoic chamber”</a> by Consumer Reports, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/w/index.php?curid=61850571">“Stockholm man with headphones”</a> by Yingchou Han, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; all via Wikimedia Commons.</p>
-      <p>Copyright © 2026 WolfByte.Works</p>
-    </div>
+  <div class="page foot-in">
+    <a class="wb" href="https://wolfbyte.works/"><img src="site/assets/wolfbyte-badge.webp" alt="" width="36" height="36"><span>WolfByte<span class="ember">.Works</span><sup class="tm">™</sup></span></a>
+    <p>Designed and Built by WolfByte.Works</p>
+    <nav aria-label="Footer"><a href="https://github.com/WolfByteWorks/Specter">Source</a><a href="https://github.com/WolfByteWorks/Specter/releases">Releases</a><a href="https://github.com/WolfByteWorks/Specter/issues">Report a problem</a><a href="https://wolfbyte.works/">More apps</a></nav>
+    <p class="copy">Copyright © 2026 WolfByte.Works.</p>
   </div>
 </footer>
 <script src="site/site.js" defer></script>
