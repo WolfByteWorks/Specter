@@ -42,7 +42,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return image
     }
 
-    /// The same logo, grey and faded, while paused.
     private static func pausedIcon(of icon: NSImage?) -> NSImage? {
         guard let tiff = icon?.tiffRepresentation, let logo = CIImage(data: tiff) else { return nil }
         let rep = NSCIImageRep(ciImage: logo.applyingFilter("CIColorControls", parameters: [kCIInputSaturationKey: 0]))
@@ -119,7 +118,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func statusItemClicked() {
         if NSApp.currentEvent?.type == .rightMouseUp {
-            isRunning ? pause() : start()
+            toggle()
             return
         }
         statusItem.menu = buildMenu()
@@ -249,7 +248,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func updateIcon() {
         switch iconStyle {
         case .white:
-            // Template icon: macOS colors it; dimmed while paused.
             statusItem.button?.image = whiteIcon
             statusItem.button?.appearsDisabled = !isRunning
         case .color:

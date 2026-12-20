@@ -13,3 +13,8 @@ GROK.md
 .cursorrules
 .github/copilot-instructions.md
 __pycache__/
+
+# Local AI tool folders (code maps, settings, notes): never in this repo
+.trail/
+.gemini/
+.grok/
