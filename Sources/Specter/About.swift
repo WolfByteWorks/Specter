@@ -4,7 +4,7 @@ import AppKit
 // The WolfByte.Works About ID card (shared by WolfByte.Works apps), with Specter's name,
 // tagline, version fields, logo and colors (aqua and orange from the logo).
 
-/// Specter's palette, from the logo and the palette reference in Design/.
+/// From the logo, the source of truth for Specter's colors.
 enum SpecterColor {
     static let aqua = Color(brandHex: 0x4BD3E5)
     static let lightAqua = Color(brandHex: 0x94EBE7)
@@ -13,7 +13,6 @@ enum SpecterColor {
     static let deepOrange = Color(brandHex: 0xEC6404)
 }
 
-/// The About window: the ID card alone. Esc or Cmd-W closes it.
 final class AboutWindow: NSWindow {
     convenience init() {
         let host = NSHostingView(rootView: AboutIDCard().padding(24))
@@ -49,9 +48,7 @@ extension Color {
 
 @MainActor
 enum BrandAssets {
-    /// The Specter logo, shown in the card's ring.
     static let logo = load("Logo", subdirectory: nil)
-    /// The WolfByte.Works SIM-card chip, rendered at 1x to 4x, drawn at 50 x 37 points.
     static let simChip: NSImage? = {
         let image = NSImage(size: NSSize(width: 50, height: 37))
         for name in ["wolfbyte-sim-chip-1x", "wolfbyte-sim-chip-2x",
@@ -71,7 +68,6 @@ enum BrandAssets {
     }
 }
 
-/// The app's logo.
 struct BrandMark: View {
     var size: CGFloat = 22
     /// Draws the logo larger than its frame (the overflow is clipped by the caller).
@@ -364,7 +360,6 @@ struct AboutIDCard: View {
     }
 }
 
-/// Code 128 barcode and QR code for wolfbyte.works, drawn once with Core Image.
 @MainActor
 enum WolfByteCodes {
     static let barcode: NSImage? = render("CICode128BarcodeGenerator", message: "wolfbyte.works",

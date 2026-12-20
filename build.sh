@@ -80,7 +80,6 @@ if security find-identity -v -p codesigning | grep -q "$SIGN_ID"; then
         codesign --force --options runtime --timestamp --sign "$SIGN_ID" "$item"
     done
     codesign --verify --strict --deep "$APP"
-    # Notarize: send a zip to Apple, wait for the result, then staple the ticket to the app.
     ditto -c -k --keepParent "$APP" "$ZIP"
     xcrun notarytool submit "$ZIP" --keychain-profile "$NOTARY_PROFILE" --wait
     xcrun stapler staple "$APP"
@@ -96,8 +95,7 @@ rm -f "$ZIP" "$OUT/appcast.xml"
 ditto -c -k --norsrc --noextattr --keepParent "$APP" "$ZIP"
 if python3 -I scripts/sparkle-key.py unlock "$LOCKED_KEY" | "$SPARKLE_BIN/generate_appcast" --ed-key-file - \
     --download-url-prefix "https://github.com/$REPO/releases/download/v$VERSION/" -o "$OUT/appcast.xml" "$OUT"; then
-    echo "Signed $OUT/appcast.xml"
+    echo "Built $APP, $ZIP and the signed $OUT/appcast.xml"
 else
-    echo "appcast.xml not made: unlock Bitwarden (with its SSH agent on) and run again."
+    echo "Built $APP and $ZIP, but NOT appcast.xml: unlock Bitwarden (with its SSH agent on) and run again." >&2
 fi
-echo "Built $APP, $ZIP and $OUT/appcast.xml"
