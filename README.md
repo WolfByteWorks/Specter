@@ -15,8 +15,8 @@ Many Bluetooth speakers and headphones go to sleep after a few minutes of silenc
 ## Features
 
 - Lives in the menu bar; no Dock icon, no windows in your way.
-- Plays an inaudible one-second tone every 1, 5, 10 or 15 minutes (your choice is remembered).
-- While the tone plays, tells the speaker "playing" for a few seconds, so speakers that shut off 10 minutes after a pause stay on. Specter shows briefly as the Now Playing app.
+- Plays an inaudible one-second tone every 1, 5 or 10 minutes (your choice is remembered).
+- At most every 5 minutes, while the tone plays, tells the speaker "playing" for a few seconds, so speakers that shut off 10 minutes after a pause stay on. Specter shows briefly as the Now Playing app, and macOS may show its volume pop-up then.
 - Right-click the icon to pause or resume instantly.
 - Full-color icon while running, grey while paused:
   <img src="docs/images/menubar-running.png" height="28" alt="Running icon"> running, <img src="docs/images/menubar-paused.png" height="28" alt="Paused icon"> paused
@@ -80,6 +80,10 @@ Developer ID signing needs the "Developer ID Application" certificate in the log
 The code and the keep-alive tone file are under the MIT License (see [LICENSE](LICENSE)). The Specter<sup>™</sup> and WolfByte.Works<sup>™</sup> names, logos and artwork (the app icon, `Resources/Logo.png`, `Resources/MenuBarIcon.png`, `Resources/Branding/*.png` and `Design/`) are not covered by it. The fonts are under the SIL Open Font License (see `Resources/Branding/Fonts`), and Sparkle is under its own MIT license, which ships inside the app (`Contents/Resources/Licenses/Sparkle-LICENSE.txt`).
 
 ## Changelog
+
+### 01.04.22 (build 26)
+- The macOS volume pop-up showed with every tone, even while music played. The tone still plays every interval, but Specter now tells the speaker "playing" at most every 5 minutes, so at the 1-minute interval the pop-up shows 12 times an hour instead of 60.
+- The 15-minute interval is gone: it was longer than the 10 minutes some speakers wait after "paused" before shutting off. If you had it chosen, Specter now uses 10 minutes.
 
 ### 01.04.20 (build 25)
 - Housekeeping, same behavior: right-click and the menu's Pause/Start share one action, and the build script says plainly when it couldn't sign the update feed.

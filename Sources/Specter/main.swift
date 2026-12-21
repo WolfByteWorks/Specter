@@ -19,7 +19,7 @@ private let log = Logger(subsystem: "works.wolfbyte.Specter", category: "play")
 private let intervalKey = "intervalMinutes"
 private let iconStyleKey = "menuBarIconStyle"
 private let oldWhiteIconKey = "whiteMenuBarIcon"
-private let intervals = [1, 5, 10, 15]
+private let intervals = [1, 5, 10]
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -91,7 +91,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var intervalMinutes: Int {
         get {
             let stored = UserDefaults.standard.integer(forKey: intervalKey)
-            return intervals.contains(stored) ? stored : 1
+            if intervals.contains(stored) { return stored }
+            // 15 minutes was removed: it outlasted the 10 minutes some speakers wait after "paused".
+            return stored == 15 ? 10 : 1
         }
         set { UserDefaults.standard.set(newValue, forKey: intervalKey) }
     }
