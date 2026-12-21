@@ -19,7 +19,7 @@ private let log = Logger(subsystem: "works.wolfbyte.Specter", category: "play")
 private let intervalKey = "intervalMinutes"
 private let iconStyleKey = "menuBarIconStyle"
 private let oldWhiteIconKey = "whiteMenuBarIcon"
-private let intervals = [1, 5, 10, 15]
+private let intervals = [1, 5, 10]
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -28,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var toneURL: URL?
     private var timer: Timer?
     private var nowPlayingReset: Task<Void, Never>?
+    private var lastNowPlaying = Date.distantPast
     private var aboutWindow: AboutWindow?
     private let updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil,
                                                        userDriverDelegate: nil)
@@ -90,7 +91,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var intervalMinutes: Int {
         get {
             let stored = UserDefaults.standard.integer(forKey: intervalKey)
-            return intervals.contains(stored) ? stored : 1
+            if intervals.contains(stored) { return stored }
+            // 15 minutes was removed: it outlasted the 10 minutes some speakers wait after "paused".
+            return stored == 15 ? 10 : 1
         }
         set { UserDefaults.standard.set(newValue, forKey: intervalKey) }
     }
@@ -230,6 +233,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let ok = player?.play() ?? false
         log.info("Played keep-alive tone (ok: \(ok), interval: \(self.intervalMinutes) min)")
         guard ok, let duration = player?.duration else { return }
+
+        // Some speakers sleep 10 minutes after the Mac tells them "paused", and quiet audio doesn't
+        // reset that. Taking Now Playing does, but each time macOS shows its volume pop-up, so do it
+        // at most every 5 minutes (as with the 5-minute interval), not with every 1-minute tone.
+        // The 10-second slack keeps timer drift from pushing it to the sixth tone.
+        guard Date().timeIntervalSince(lastNowPlaying) >= 5 * 60 - 10 else { return }
+        lastNowPlaying = Date()
 
         // Tell the speaker "playing" while the tone plays plus 2 seconds, then hand Now Playing back
         // to whichever app had it, so the media keys go to that app again. A new tone cancels the

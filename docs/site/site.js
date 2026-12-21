@@ -2,7 +2,8 @@
 (() => {
   document.documentElement.classList.add("js");
 
-  // Interval readout, using the app's real numbers: 1 s tone, "playing" for the tone plus 2 s.
+  // Interval readout, using the app's real numbers: 1 s tone, "playing" for the tone plus 2 s,
+  // at most every 5 minutes.
   const TONE_S = 1, PLAYING_S = 3;
   const el = (id) => document.getElementById(id);
   const out = { every: el("r-every"), count: el("r-count"), sound: el("r-sound"), play: el("r-play") };
@@ -17,7 +18,7 @@
     out.every.textContent = min === 1 ? "1 minute" : `${min} minutes`;
     set(out.count, String(perHour));
     set(out.sound, fmt(perHour * TONE_S));
-    set(out.play, fmt(perHour * PLAYING_S));
+    set(out.play, fmt((60 / Math.max(min, 5)) * PLAYING_S));
   }
   const tabs = document.querySelectorAll(".tabs button");
   tabs.forEach((b) => b.addEventListener("click", () => {
