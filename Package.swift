@@ -10,10 +10,12 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "Specter",
-            dependencies: [.product(name: "Sparkle", package: "Sparkle")],
+            dependencies: ["KeepAlive", .product(name: "Sparkle", package: "Sparkle")],
             path: "Sources/Specter",
             // Sparkle.framework is bundled in Specter.app/Contents/Frameworks by build.sh.
             linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]
-        )
+        ),
+        .target(name: "KeepAlive"),
+        .testTarget(name: "KeepAliveTests", dependencies: ["KeepAlive"])
     ]
 )

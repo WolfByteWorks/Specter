@@ -1,6 +1,7 @@
 import AppKit
 import AVFoundation
 import CoreImage
+import KeepAlive
 import MediaPlayer
 import os
 import ServiceManagement
@@ -19,19 +20,19 @@ private let log = Logger(subsystem: "works.wolfbyte.Specter", category: "play")
 private let intervalKey = "intervalMinutes"
 private let iconStyleKey = "menuBarIconStyle"
 private let oldWhiteIconKey = "whiteMenuBarIcon"
-private let intervals = [1, 5, 10]
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private var player: AVAudioPlayer?
     private var toneURL: URL?
     private var timer: Timer?
     private var nowPlayingReset: Task<Void, Never>?
-    private var lastNowPlaying = Date.distantPast
+    private var playingSignal = PlayingSignal()
+    private var installUpdate: (() -> Void)?  // a downloaded update waiting for Specter to resume
     private var aboutWindow: AboutWindow?
-    private let updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: nil,
-                                                       userDriverDelegate: nil)
+    private lazy var updater = SPUStandardUpdaterController(startingUpdater: true, updaterDelegate: self,
+                                                            userDriverDelegate: nil)
 
     /// The Specter logo in color, trimmed to its edges and drawn at 22 pt in its own colors:
     /// aqua tile (MenuBarIcon.png) or black tile (MenuBarIconBlack.png), both with a thicker,
@@ -89,12 +90,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private var intervalMinutes: Int {
-        get {
-            let stored = UserDefaults.standard.integer(forKey: intervalKey)
-            if intervals.contains(stored) { return stored }
-            // 15 minutes was removed: it outlasted the 10 minutes some speakers wait after "paused".
-            return stored == 15 ? 10 : 1
-        }
+        get { Interval.from(saved: UserDefaults.standard.integer(forKey: intervalKey)) }
         set { UserDefaults.standard.set(newValue, forKey: intervalKey) }
     }
 
@@ -117,6 +113,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             command.addTarget { _ in .noActionableNowPlayingItem }
         }
         start()
+        _ = updater  // starts the update checks
     }
 
     @objc private func statusItemClicked() {
@@ -135,7 +132,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let toggle = menu.addItem(withTitle: isRunning ? "Pause" : "Start", action: #selector(toggle), keyEquivalent: "")
         toggle.target = self
         menu.addItem(.separator())
-        for minutes in intervals {
+        for minutes in Interval.choices {
             let item = menu.addItem(withTitle: minutes == 1 ? "Every 1 minute" : "Every \(minutes) minutes",
                                     action: #selector(chooseInterval(_:)), keyEquivalent: "")
             item.target = self
@@ -172,6 +169,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         updater.checkForUpdates(nil)
     }
 
+    /// Sparkle downloaded an update by itself. It would wait for Specter to quit, which a menu bar app
+    /// rarely does, so install it now and reopen. While paused it waits for the next start, because
+    /// reopening starts the tone again.
+    func updater(_ updater: SPUUpdater, willInstallUpdateOnQuit item: SUAppcastItem,
+                 immediateInstallationBlock immediateInstallHandler: @escaping () -> Void) -> Bool {
+        log.notice("Update \(item.displayVersionString, privacy: .public) is ready (installing now: \(self.isRunning))")
+        if isRunning { immediateInstallHandler() } else { installUpdate = immediateInstallHandler }
+        return true
+    }
+
     @objc private func toggle() { isRunning ? pause() : start() }
 
     /// Adds or removes Specter as a login item (shown in System Settings > General > Login Items).
@@ -206,16 +213,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func start() {
         timer?.invalidate()
+        playingSignal.reset()
         play()
         timer = Timer.scheduledTimer(timeInterval: TimeInterval(intervalMinutes * 60), target: self,
                                      selector: #selector(play), userInfo: nil, repeats: true)
         updateIcon()
+        installUpdate?()
     }
 
     private func pause() {
         timer?.invalidate()
         timer = nil
-        log.info("Paused")
+        log.notice("Paused")
         updateIcon()
     }
 
@@ -231,15 +240,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         let ok = player?.play() ?? false
-        log.info("Played keep-alive tone (ok: \(ok), interval: \(self.intervalMinutes) min)")
-        guard ok, let duration = player?.duration else { return }
-
         // Some speakers sleep 10 minutes after the Mac tells them "paused", and quiet audio doesn't
-        // reset that. Taking Now Playing does, but each time macOS shows its volume pop-up, so do it
-        // at most every 5 minutes (as with the 5-minute interval), not with every 1-minute tone.
-        // The 10-second slack keeps timer drift from pushing it to the sixth tone.
-        guard Date().timeIntervalSince(lastNowPlaying) >= 5 * 60 - 10 else { return }
-        lastNowPlaying = Date()
+        // reset that. Taking Now Playing does, but each time macOS shows its volume pop-up, so skip it
+        // when no Bluetooth device is there to hear it, and otherwise do it only when it's due.
+        let signal = ok && bluetoothAudioConnected() && playingSignal.isDue(at: .now)
+        // Notice level, so macOS keeps it: info messages are gone within minutes.
+        log.notice("Played keep-alive tone (ok: \(ok), interval: \(self.intervalMinutes) min, told speaker \"playing\": \(signal))")
+        guard signal, let duration = player?.duration else { return }
 
         // Tell the speaker "playing" while the tone plays plus 2 seconds, then hand Now Playing back
         // to whichever app had it, so the media keys go to that app again. A new tone cancels the
