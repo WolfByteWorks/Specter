@@ -15,8 +15,8 @@ Many Bluetooth speakers and headphones go to sleep after a few minutes of silenc
 ## Features
 
 - Lives in the menu bar; no Dock icon, no windows in your way.
-- Plays an inaudible one-second tone every 1, 5 or 10 minutes (your choice is remembered).
-- At most every 5 minutes, while the tone plays, tells the speaker "playing" for a few seconds, so speakers that shut off 10 minutes after a pause stay on. Specter shows briefly as the Now Playing app, and macOS may show its volume pop-up then.
+- Plays an inaudible one-second tone every 1, 5 or 8 minutes (your choice is remembered).
+- At most every 5 minutes, while the tone plays, tells the speaker "playing" for a few seconds, so speakers that shut off 10 minutes after a pause stay on. It skips this when no Bluetooth audio device is connected. Specter shows briefly as the Now Playing app, and macOS may show its volume pop-up then.
 - Right-click the icon to pause or resume instantly.
 - Full-color icon while running, grey while paused:
   <img src="docs/images/menubar-running.png" height="28" alt="Running icon"> running, <img src="docs/images/menubar-paused.png" height="28" alt="Paused icon"> paused
@@ -44,7 +44,7 @@ To start Specter when you log in, choose **Start at Login** in its menu.
 - **Right-click** the icon to pause or resume right away.
 - **Menu Bar Icon** picks the icon style: GhostDragon, Ember or Snow. Your choice is saved.
 - **Start at Login** makes Specter start when you log in (it also shows in System Settings > General > Login Items).
-- **Check for Updates…** looks for a newer version now. Specter also checks once a day by itself, downloads updates in the background and installs them when it quits.
+- **Check for Updates…** looks for a newer version now. Specter also checks once a day by itself, downloads updates in the background, then installs them and reopens. While paused, it waits until you resume.
 
 <p align="center">
   <img src="docs/images/about.png" width="560" alt="About Specter window">
@@ -52,16 +52,18 @@ To start Specter when you log in, choose **Start at Login** in its menu.
 
 ## Privacy
 
-Specter collects nothing and sends nothing about you. The only network traffic is the update check, which downloads `appcast.xml` from this repository's GitHub releases. Each play is written to the macOS system log on your Mac only; to watch it:
+Specter collects nothing and sends nothing about you. The only network traffic is the update check, which downloads `appcast.xml` from this repository's GitHub releases. Each play is written to the macOS system log on your Mac only; to watch it (or use `log show --last 12h` in place of `log stream` for the past hours):
 
 ```bash
-log stream --info --predicate 'subsystem == "works.wolfbyte.Specter"'
+log stream --predicate 'subsystem == "works.wolfbyte.Specter"'
 ```
 
 ## Project layout
 
 - `Sources/Specter/main.swift`: menu bar item, timer, playback, updates
+- `Sources/Specter/BluetoothOutput.swift`: checks for a connected Bluetooth audio device
 - `Sources/Specter/About.swift`: About window
+- `Sources/KeepAlive/`: the timing rules, tested by `swift test` (`Tests/KeepAliveTests/`)
 - `Resources/`: the keep-alive tone MP3, app icon, logo and About-card artwork, and the Chakra Petch / Oxanium fonts
 - `Design/`: the full-size logo and color palette
 - `docs/images/`: screenshots for this README
@@ -80,6 +82,12 @@ Developer ID signing needs the "Developer ID Application" certificate in the log
 The code and the keep-alive tone file are under the MIT License (see [LICENSE](LICENSE)). The Specter<sup>™</sup> and WolfByte.Works<sup>™</sup> names, logos and artwork (the app icon, `Resources/Logo.png`, `Resources/MenuBarIcon.png`, `Resources/Branding/*.png` and `Design/`) are not covered by it. The fonts are under the SIL Open Font License (see `Resources/Branding/Fonts`), and Sparkle is under its own MIT license, which ships inside the app (`Contents/Resources/Licenses/Sparkle-LICENSE.txt`).
 
 ## Changelog
+
+### 01.04.24 (build 27)
+- Updates install by themselves: Specter reopens once an update is downloaded, instead of waiting until you quit it.
+- The 10-minute interval is now 8 minutes, and starting, resuming or changing the interval always tells the speaker "playing". Before, the wait between those could reach almost 15 minutes, long enough for some speakers to shut off. If you had 10 chosen, Specter now uses 8.
+- No more volume pop-up when no Bluetooth audio device is connected.
+- The system log keeps Specter's entries, and each says whether the speaker was told "playing".
 
 ### 01.04.22 (build 26)
 - The macOS volume pop-up showed with every tone, even while music played. The tone still plays every interval, but Specter now tells the speaker "playing" at most every 5 minutes, so at the 1-minute interval the pop-up shows 12 times an hour instead of 60.
