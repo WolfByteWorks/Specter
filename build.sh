@@ -93,9 +93,13 @@ fi
 # Release zip and update feed for this version (upload both to the GitHub release v$VERSION).
 rm -f "$ZIP" "$OUT/appcast.xml"
 ditto -c -k --norsrc --noextattr --keepParent "$APP" "$ZIP"
+# After Sparkle writes the feed, each download also gets a signed version number.
 if python3 -I scripts/sparkle-key.py unlock "$LOCKED_KEY" | "$SPARKLE_BIN/generate_appcast" --ed-key-file - \
-    --download-url-prefix "https://github.com/$REPO/releases/download/v$VERSION/" -o "$OUT/appcast.xml" "$OUT"; then
+    --download-url-prefix "https://github.com/$REPO/releases/download/v$VERSION/" -o "$OUT/appcast.xml" "$OUT" \
+    && python3 -I scripts/sparkle-key.py unlock "$LOCKED_KEY" \
+    | python3 -I scripts/version-signature.py "$OUT/appcast.xml" "$SPARKLE_BIN/sign_update"; then
     echo "Built $APP, $ZIP and the signed $OUT/appcast.xml"
 else
+    rm -f "$OUT/appcast.xml"  # never leave a feed without the signed version
     echo "Built $APP and $ZIP, but NOT appcast.xml: unlock Bitwarden (with its SSH agent on) and run again." >&2
 fi
