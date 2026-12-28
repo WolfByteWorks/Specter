@@ -83,6 +83,9 @@ The code and the keep-alive tone file are under the MIT License (see [LICENSE](L
 
 ## Changelog
 
+### 01.04.26 (build 28)
+- The update feed now carries a signed version number, so an older build can't be passed off as a newer one. The app itself works as before.
+
 ### 01.04.24 (build 27)
 - Updates install by themselves: Specter reopens once an update is downloaded, instead of waiting until you quit it.
 - The 10-minute interval is now 8 minutes, and starting, resuming or changing the interval always tells the speaker "playing". Before, the wait between those could reach almost 15 minutes, long enough for some speakers to shut off. If you had 10 chosen, Specter now uses 8.
